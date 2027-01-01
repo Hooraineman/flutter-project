@@ -21,6 +21,11 @@ class CustomerDetailsPage extends StatelessWidget {
           Text(c.phone, style: sans(12, c: C.mt)),
           Text(c.address, style: sans(12, c: C.mt)),
         ]),
+        const Spacer(),
+        Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+          Text('${c.orderCount}', style: serif(18, c: C.sd)),
+          Text('orders', style: sans(11, c: C.mt)),
+        ]),
       ])),
       gap(18),
       Text('Measurements (in)', style: serif(16)),
@@ -35,11 +40,14 @@ class CustomerDetailsPage extends StatelessWidget {
         children: [
           for (final m in c.measurements.entries)
             Container(
-              decoration: BoxDecoration(color: C.sl, borderRadius: BorderRadius.circular(12)),
-              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Text(m.key, style: sans(11, c: C.sd)),
-                Text('${m.value}', style: sans(15, w: FontWeight.w700)),
-              ]),
+              decoration: BoxDecoration(
+                  color: C.sl, borderRadius: BorderRadius.circular(12)),
+              child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(m.key, style: sans(11, c: C.sd)),
+                    Text('${m.value}', style: sans(15, w: FontWeight.w700)),
+                  ]),
             ),
         ],
       ),
@@ -52,10 +60,21 @@ class CustomerDetailsPage extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 10),
           child: Box(Row(children: [
             Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('${o.id} · ${o.garment}', style: sans(13, w: FontWeight.w700)),
-              Text(fmtDateY(o.due), style: sans(12, c: C.mt)),
-            ])),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                  Text('${o.id} · ${o.garment}',
+                      style: sans(13, w: FontWeight.w700)),
+                  Text(
+                    '${o.fabric.isEmpty ? 'Fabric not specified' : o.fabric} · due ${fmtDateY(o.due)}',
+                    style: sans(12, c: C.mt),
+                  ),
+                  if (o.notes.isNotEmpty)
+                    Text(o.notes,
+                        style: sans(11, c: C.mt),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis),
+                ])),
             Pill(o.status.label),
           ])),
         ),

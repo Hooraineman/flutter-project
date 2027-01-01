@@ -9,14 +9,21 @@ class ReceiptPage extends StatelessWidget {
   const ReceiptPage({super.key});
 
   Widget ln(String l, String r, {bool muted = false, bool total = false}) {
-    final st = sans(total ? 14 : 12, c: total ? C.sd : (muted ? C.mt : C.ink), w: total ? FontWeight.w700 : FontWeight.w400);
+    final st = sans(total ? 14 : 12,
+        c: total ? C.sd : (muted ? C.mt : C.ink),
+        w: total ? FontWeight.w700 : FontWeight.w400);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
-      child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text(l, style: st), Text(r, style: st.copyWith(color: total ? C.sd : C.ink))]),
+      child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+        Text(l, style: st),
+        Text(r, style: st.copyWith(color: total ? C.sd : C.ink))
+      ]),
     );
   }
 
-  Widget hr() => const Padding(padding: EdgeInsets.symmetric(vertical: 8), child: Divider(height: 1, color: Color(0xFFE7CFC6)));
+  Widget hr() => const Padding(
+      padding: EdgeInsets.symmetric(vertical: 8),
+      child: Divider(height: 1, color: Color(0xFFE7CFC6)));
 
   @override
   Widget build(BuildContext context) {
@@ -30,14 +37,21 @@ class ReceiptPage extends StatelessWidget {
           ln('Receipt', o.id, muted: true),
           ln('Customer', o.customer, muted: true),
           ln('Date', fmtDateY(DateTime.now()), muted: true),
+          ln('Delivery date', fmtDateY(o.due), muted: true),
+          ln('Status', o.status.label, muted: true),
           hr(),
           ln(o.item, fmtMoney(o.total)),
+          ln('Fabric', o.fabric.isEmpty ? 'Not specified' : o.fabric,
+              muted: true),
+          if (o.notes.isNotEmpty) ln('Notes', o.notes, muted: true),
           hr(),
           ln('Subtotal', fmtMoney(o.total), muted: true),
           ln('Advance paid', '− ${fmtMoney(o.advance)}', muted: true),
           ln('Balance due', '₨ ${fmtMoney(o.balance)}', total: true),
           hr(),
-          Text('Thank you for your trust', style: GoogleFonts.fraunces(fontSize: 16, fontStyle: FontStyle.italic, color: C.ink)),
+          Text('Thank you for your trust',
+              style: GoogleFonts.fraunces(
+                  fontSize: 16, fontStyle: FontStyle.italic, color: C.ink)),
         ]),
         pad: const EdgeInsets.all(18),
         r: 20,

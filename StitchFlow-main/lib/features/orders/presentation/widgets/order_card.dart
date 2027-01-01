@@ -12,14 +12,24 @@ class OrderCard extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 10),
         child: GestureDetector(
-          onTap: () => Navigator.pushNamed(context, Routes.receipt, arguments: o),
-          child: Box(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          onTap: () =>
+              Navigator.pushNamed(context, Routes.receipt, arguments: o),
+          child: Box(
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Expanded(child: Text('${o.id} · ${o.customer}', style: sans(13, w: FontWeight.w700))),
+              Expanded(
+                  child: Text('${o.id} · ${o.customer}',
+                      style: sans(13, w: FontWeight.w700))),
               Pill(o.status.label),
             ]),
             gap(4),
-            Text('${o.item} · due ${fmtDate(o.due)}', style: sans(12, c: C.mt)),
+            Text(
+              '${o.item}${o.fabric.isEmpty ? '' : ' · ${o.fabric}'}',
+              style: sans(12, c: C.mt),
+            ),
+            gap(2),
+            Text('Due ${fmtDate(o.due)} · Balance ₨ ${fmtMoney(o.balance)}',
+                style: sans(11, c: C.mt)),
           ])),
         ),
       );

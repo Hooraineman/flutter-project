@@ -14,11 +14,9 @@ class CustomersTab extends StatelessWidget {
         builder: (_, __) => Tab_([
           Text('Customers', style: serif(20)),
           gap(12),
-
           gap(12),
           Field('Search by name or phone', onChanged: DI.customers.search),
           gap(12),
-
           if (DI.customers.visible.isEmpty)
             Center(
               child: Text(
@@ -26,7 +24,6 @@ class CustomersTab extends StatelessWidget {
                 style: sans(13, c: C.mt),
               ),
             ),
-
           for (final c in DI.customers.visible)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
@@ -45,6 +42,10 @@ class CustomersTab extends StatelessWidget {
                       children: [
                         Text(c.name, style: sans(13, w: FontWeight.w700)),
                         Text(c.phone, style: sans(12, c: C.mt)),
+                        Text(c.address,
+                            style: sans(11, c: C.mt),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis),
                       ],
                     ),
                   ),
